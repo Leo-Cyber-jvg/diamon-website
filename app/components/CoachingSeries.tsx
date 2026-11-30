@@ -15,6 +15,7 @@ type Concept = {
   id: string
   anchor: string
   tag: string
+  seriesTitle: string
   guest: string
   guestImg: string
   guestImgPos: string
@@ -133,6 +134,7 @@ const content: Record<Lang, Content> = {
         id: '01',
         anchor: 'paine',
         tag: 'Ensimmäinen valmennuspäivä',
+        seriesTitle: 'Yhteys ja johtaminen paineessa',
         guest: 'Antti Pennanen',
         guestImg: ANTTI_IMG,
         guestImgPos: '50% 5%',
@@ -168,6 +170,7 @@ const content: Record<Lang, Content> = {
         id: '02',
         anchor: 'uni',
         tag: 'Toinen valmennuspäivä',
+        seriesTitle: 'Palautumisesta henkilökohtaiseen vaikutuskykyyn',
         guest: 'Henri Tuomilehto',
         guestImg: HENRI_IMG,
         guestImgPos: '50% 28%',
@@ -275,6 +278,7 @@ const content: Record<Lang, Content> = {
         id: '01',
         anchor: 'pressure',
         tag: 'First coaching day',
+        seriesTitle: 'Connection and Leading Under Pressure',
         guest: 'Antti Pennanen',
         guestImg: ANTTI_IMG,
         guestImgPos: '50% 5%',
@@ -310,6 +314,7 @@ const content: Record<Lang, Content> = {
         id: '02',
         anchor: 'sleep',
         tag: 'Second coaching day',
+        seriesTitle: 'From Recovery to Personal Impact',
         guest: 'Henri Tuomilehto',
         guestImg: HENRI_IMG,
         guestImgPos: '50% 28%',
@@ -482,8 +487,9 @@ function FeaturedDay({ c, t }: { c: Concept; t: Content }) {
     >
       <div className="grid lg:grid-cols-[1.35fr_1fr]" style={line}>
         <div className={pad}>
-          <div className="flex flex-wrap items-center gap-3 mb-8">
-            <span className="text-xs tracking-[0.2em] uppercase px-3 py-1.5" style={{ color: 'var(--color-blue)', backgroundColor: 'rgba(86,86,214,0.08)', ...body }}>{c.tag}</span>
+          <div className="flex flex-col gap-2 mb-8">
+            <span className="text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--color-blue)', ...body }}>{c.tag}</span>
+            <p className="text-2xl md:text-3xl font-light" style={{ ...serif, color: 'var(--color-text)', lineHeight: 1.2 }}>{c.seriesTitle}</p>
             <span className="text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--color-muted)', ...body }}>{t.dayLabel} {c.id}</span>
           </div>
           <p className="text-xs tracking-[0.2em] uppercase mb-4" style={{ color: 'var(--color-muted)', ...body }}>Leo Sjöman × {c.guest}</p>
@@ -536,8 +542,11 @@ function UpcomingDay({ c, t }: { c: Concept; t: Content }) {
       style={{ backgroundColor: 'var(--color-white)', border: '1px solid var(--color-border)' }}
     >
       <div className={pad} style={{ borderRight: '1px solid var(--color-border)' }}>
-        <div className="flex items-center justify-between gap-6 mb-8">
-          <span className="text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--color-blue)', ...body }}>{c.tag}</span>
+        <div className="flex items-start justify-between gap-6 mb-8">
+          <div className="flex flex-col gap-1">
+            <span className="text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--color-blue)', ...body }}>{c.tag}</span>
+            <p className="text-xl font-light" style={{ ...serif, color: 'var(--color-text)', lineHeight: 1.2 }}>{c.seriesTitle}</p>
+          </div>
           <Pair c={c} size={48} />
         </div>
         <p className="text-xs tracking-[0.2em] uppercase mb-3" style={{ color: 'var(--color-muted)', ...body }}>Leo Sjöman × {c.guest}</p>
