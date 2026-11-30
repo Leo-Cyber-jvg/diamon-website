@@ -5,6 +5,18 @@ import InfluenceCompass from '../components/InfluenceCompass'
 export const metadata: Metadata = {
   title: 'DIAMON Finland — Johtamisviestinnän suorituskyky',
   description: 'DIAMON kehittää johtajien, johtoryhmien ja organisaatioiden viestinnällistä suorituskykyä. ICA-viitekehys™, Identity, Composition, Action.',
+  keywords: [
+    'johtamisviestintä',
+    'esiintymisvalmennus',
+    'johtamisviestintävalmennus',
+    'viestintävalmennus johtajille',
+    'johtajan viestintä',
+    'executive coaching',
+    'leadership communication',
+    'esiintymisvalmennus Helsinki',
+    'johtajuusohjelma',
+    'viestintäkoulutus',
+  ],
 }
 
 export default function FiHome() {

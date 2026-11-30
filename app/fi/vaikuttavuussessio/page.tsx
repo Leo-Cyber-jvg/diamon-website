@@ -6,6 +6,19 @@ export const metadata: Metadata = {
   title: 'Esiintymisvalmennus johtajille ja asiantuntijoille, DIAMON Impact Session',
   description:
     'Intensiivinen esiintymisvalmennus johtajille ja asiantuntijoille — valmistautuminen tärkeään viestintätilanteeseen. 3 tuntia henkilökohtaista valmennusta. Etä-, lähi- tai studioformaatti.',
+  keywords: [
+    'esiintymisvalmennus',
+    'esiintymisvalmennus johtajille',
+    'esiintymisvalmennus Helsinki',
+    'esiintymisvalmennusta',
+    'puheenvuorovalmennus',
+    'johtamisviestintä',
+    'johtajan esiintyminen',
+    'esiintymistaidot',
+    'keynote-valmennus',
+    'presentaatiovalmennus',
+    'viestintävalmennus johtajille',
+  ],
 }
 
 const mitaLahteItems = [
