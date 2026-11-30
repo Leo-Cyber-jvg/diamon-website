@@ -494,10 +494,10 @@ export default function FiHome() {
 
           <div className="grid md:grid-cols-2 gap-px" style={{ backgroundColor: 'var(--color-border)', borderTop: '1px solid var(--color-border)' }}>
             {[
-              'Valmennus on edistänyt huomattavasti kaikkia tärkeitä päämääriä, joita sillä on tavoiteltu.',
+              'Valmennus on edistänyt päämääriä, joita sillä on tavoiteltu.',
               'Pystyn toimimaan esiintymistilanteissa rentoutuneesti sekä sopeuttamaan esiintymistapaani erilaisiin hetkiin ja formaatteihin.',
-              'Astun luottavaisin mielin kaikkiin vuorovaikutustilanteisiin, joita liike-elämässä kohtaan.',
-              'Näen ja tunnen selvää yleistä kehitystä. Saan siitä myös palautetta.',
+              'Astun luottavaisin mielin vuorovaikutustilanteisiin, joita liike-elämässä kohtaan.',
+              'Näen ja tunnen kehitystä. Saan siitä myös palautetta.',
             ].map((q) => (
               <div key={q} className="p-8" style={{ backgroundColor: 'var(--color-background)' }}>
                 <p style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)', fontSize: '1.05rem', fontStyle: 'italic', lineHeight: 1.5, margin: 0 }}>
