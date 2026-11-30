@@ -211,7 +211,7 @@ export default function ForIndividualsPage() {
             </div>
             <div>
               <Link
-                href="/fi/valmennussarja"
+                href="/coaching-series"
                 style={{ fontSize: '10px', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--color-blue)', fontFamily: 'var(--font-body)', borderBottom: '1px solid rgba(86,86,214,0.35)', paddingBottom: '3px', whiteSpace: 'nowrap', textDecoration: 'none', width: 'fit-content' }}
               >
                 Read more and register →
