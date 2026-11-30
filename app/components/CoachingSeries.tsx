@@ -488,9 +488,8 @@ function FeaturedDay({ c, t }: { c: Concept; t: Content }) {
       <div className="grid lg:grid-cols-[1.35fr_1fr]" style={line}>
         <div className={pad}>
           <div className="flex flex-col gap-2 mb-8">
-            <span className="text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--color-blue)', ...body }}>{c.tag}</span>
+            <span className="text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--color-blue)', ...body }}>{t.dayLabel} {c.id}</span>
             <p className="text-2xl md:text-3xl font-light" style={{ ...serif, color: 'var(--color-text)', lineHeight: 1.2 }}>{c.seriesTitle}</p>
-            <span className="text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--color-muted)', ...body }}>{t.dayLabel} {c.id}</span>
           </div>
           <p className="text-xs tracking-[0.2em] uppercase mb-4" style={{ color: 'var(--color-muted)', ...body }}>Leo Sjöman × {c.guest}</p>
           <h3 id={`${c.anchor}-title`} className="text-[2.1rem] sm:text-4xl md:text-5xl font-light mb-6" style={{ ...serif, color: 'var(--color-text)', lineHeight: 1.08 }}>{c.headline}</h3>
@@ -544,7 +543,7 @@ function UpcomingDay({ c, t }: { c: Concept; t: Content }) {
       <div className={pad} style={{ borderRight: '1px solid var(--color-border)' }}>
         <div className="flex items-start justify-between gap-6 mb-8">
           <div className="flex flex-col gap-1">
-            <span className="text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--color-blue)', ...body }}>{c.tag}</span>
+            <span className="text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--color-blue)', ...body }}>{t.dayLabel} {c.id}</span>
             <p className="text-xl font-light" style={{ ...serif, color: 'var(--color-text)', lineHeight: 1.2 }}>{c.seriesTitle}</p>
           </div>
           <Pair c={c} size={48} />
@@ -673,7 +672,6 @@ export default function CoachingSeries({ lang }: { lang: Lang }) {
       <section className="px-6 pt-24 pb-24" style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div className="mb-10">
           <p className="text-xs tracking-[0.3em] uppercase mb-4" style={eyebrow}>{t.conceptsEyebrow}</p>
-          <h2 className="text-2xl md:text-4xl font-light" style={{ ...serif, color: 'var(--color-blue)', lineHeight: 1.2 }}>{t.conceptsTitle}</h2>
         </div>
 
         <FeaturedDay c={first} t={t} />
