@@ -16,6 +16,7 @@ type Concept = {
   anchor: string
   tag: string
   seriesTitle: string
+  showSeriesTitle?: boolean
   guest: string
   guestImg: string
   guestImgPos: string
@@ -171,9 +172,10 @@ const content: Record<Lang, Content> = {
         anchor: 'uni',
         tag: 'Toinen valmennuspäivä',
         seriesTitle: 'Palautumisesta henkilökohtaiseen vaikutuskykyyn',
+        showSeriesTitle: true,
         guest: 'Henri Tuomilehto',
         guestImg: HENRI_IMG,
-        guestImgPos: '50% 38%',
+        guestImgPos: '50% 50%',
         title: 'Uni, palautuminen ja vaikuttavuus',
         weekday: 'Perjantai',
         date: '19.2.2027',
@@ -209,7 +211,7 @@ const content: Record<Lang, Content> = {
     coaches: [
       { name: 'Leo Sjöman', role: 'Johtamisviestinnän valmentaja · Diamon Finland', img: LEO_IMG, pos: '50% 18%', text: 'Teatteritaiteen maisteri (Taideyliopiston Teatterikorkeakoulu). Yli 20 vuoden ura ammattinäyttelijänä teatterissa, televisiossa ja elokuvissa. DIAMON ICA Framework™ -viitekehyksen kehittäjä. Valmentaa johtajia henkilökohtaisessa vaikuttavuudessa ja johtamisviestinnässä.', meta: '' },
       { name: 'Antti Pennanen', role: 'Jääkiekon miesten maajoukkueen päävalmentaja', img: ANTTI_IMG, pos: '50% 2%', text: 'Maailmanmestaruus ja olympiapronssi 2026 päävalmentajana. Suomen mestaruus HPK:n kanssa ja Liigan vuoden valmentaja 2019. Aiemmin päävalmentajana HPK:ssa, Ilveksessä, Jukureissa ja Nuorissa Leijonissa. Myös koulutettu terapeutti.', meta: 'Valmennuspäivä 01 · Yhteys ja johtaminen paineessa' },
-      { name: 'Henri Tuomilehto', role: 'Unilääkäri ja dosentti', img: HENRI_IMG, pos: '50% 32%', text: 'Yli 20 vuotta unitutkimusta ja yli 15 000 hoidettua potilasta. Perusti Oivauni Uniklinikan ja on Sleep Academy® -univalmennuskeskuksen perustajia. Kirjat Nukkumalla menestykseen (2018) ja Nukkumisen taito (2024).', meta: 'Huippu-urheilussa muun muassa NHL-seurat Buffalo Sabres ja Columbus Blue Jackets' },
+      { name: 'Henri Tuomilehto', role: 'Unilääkäri ja dosentti', img: HENRI_IMG, pos: '50% 45%', text: 'Yli 20 vuotta unitutkimusta ja yli 15 000 hoidettua potilasta. Perusti Oivauni Uniklinikan ja on Sleep Academy® -univalmennuskeskuksen perustajia. Kirjat Nukkumalla menestykseen (2018) ja Nukkumisen taito (2024).', meta: 'Huippu-urheilussa muun muassa NHL-seurat Buffalo Sabres ja Columbus Blue Jackets' },
     ],
     processEyebrow: 'Näin päivä etenee',
     processTitle: 'Kartoituksesta arkeen.',
@@ -315,9 +317,10 @@ const content: Record<Lang, Content> = {
         anchor: 'sleep',
         tag: 'Second coaching day',
         seriesTitle: 'From Recovery to Personal Impact',
+        showSeriesTitle: true,
         guest: 'Henri Tuomilehto',
         guestImg: HENRI_IMG,
-        guestImgPos: '50% 38%',
+        guestImgPos: '50% 50%',
         title: 'Sleep, Recovery and Impact',
         weekday: 'Friday',
         date: '19 February 2027',
@@ -353,7 +356,7 @@ const content: Record<Lang, Content> = {
     coaches: [
       { name: 'Leo Sjöman', role: 'Leadership communication coach · Diamon Finland', img: LEO_IMG, pos: '50% 18%', text: 'Master of Arts in Theatre (Theatre Academy, Uniarts Helsinki). Over 20 years as a professional actor in theatre, television and film. Creator of the DIAMON ICA Framework™. Coaches leaders in personal impact and leadership communication.', meta: '' },
       { name: 'Antti Pennanen', role: "Head coach, Finland men's national ice hockey team", img: ANTTI_IMG, pos: '50% 2%', text: 'World Championship gold and Olympic bronze in 2026 as head coach. Finnish championship with HPK and Liiga Coach of the Year 2019. Previously head coach at HPK, Ilves, Jukurit and the Finnish U20 national team. Also a qualified therapist.', meta: 'Coaching day 01 · Connection and Leading Under Pressure' },
-      { name: 'Henri Tuomilehto', role: 'Sleep physician and adjunct professor', img: HENRI_IMG, pos: '50% 32%', text: 'Over 20 years of sleep research and more than 15,000 patients treated. Founded the Oivauni sleep clinic and co-founded the Sleep Academy® sleep coaching centre. Author of two books on sleep (2018, 2024).', meta: "Work in elite sport includes the NHL's Buffalo Sabres and Columbus Blue Jackets" },
+      { name: 'Henri Tuomilehto', role: 'Sleep physician and adjunct professor', img: HENRI_IMG, pos: '50% 45%', text: 'Over 20 years of sleep research and more than 15,000 patients treated. Founded the Oivauni sleep clinic and co-founded the Sleep Academy® sleep coaching centre. Author of two books on sleep (2018, 2024).', meta: "Work in elite sport includes the NHL's Buffalo Sabres and Columbus Blue Jackets" },
     ],
     processEyebrow: 'How it works',
     processTitle: 'From assessment to everyday life.',
@@ -489,7 +492,7 @@ function FeaturedDay({ c, t }: { c: Concept; t: Content }) {
         <div className={pad}>
           <div className="flex flex-col gap-2 mb-8">
             <span className="text-xs tracking-[0.2em] uppercase" style={{ color: 'var(--color-blue)', ...body }}>{t.dayLabel} {c.id}</span>
-            <p className="text-2xl md:text-3xl font-light" style={{ ...serif, color: 'var(--color-text)', lineHeight: 1.2 }}>{c.seriesTitle}</p>
+            {c.showSeriesTitle && <p className="text-2xl md:text-3xl font-light" style={{ ...serif, color: 'var(--color-text)', lineHeight: 1.2 }}>{c.seriesTitle}</p>}
           </div>
           <p className="text-xs tracking-[0.2em] uppercase mb-4" style={{ color: 'var(--color-muted)', ...body }}>Leo Sjöman × {c.guest}</p>
           <h3 id={`${c.anchor}-title`} className="text-[2.1rem] sm:text-4xl md:text-5xl font-light mb-6" style={{ ...serif, color: 'var(--color-text)', lineHeight: 1.08 }}>{c.headline}</h3>
