@@ -183,7 +183,7 @@ export default function ThoughtLeaderStudioPage() {
 
 
       {/* Example videos — vertical 9:16, 3 side by side */}
-      <section className="px-6 py-20" style={{ maxWidth: '1200px', margin: '0 auto' }}>
+      <section className="px-6 py-10 md:py-20" style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <p className="text-xs tracking-[0.3em] uppercase mb-4" style={{ color: 'var(--color-subtle)', fontFamily: 'var(--font-body)' }}>
           Examples of produced videos
         </p>
@@ -228,7 +228,7 @@ export default function ThoughtLeaderStudioPage() {
 
 
       {/* Quote */}
-      <section className="px-6 py-20" style={{ maxWidth: '1200px', margin: '0 auto' }}>
+      <section className="px-6 py-10 md:py-20" style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div style={{ maxWidth: '720px' }}>
           <blockquote>
             <p
