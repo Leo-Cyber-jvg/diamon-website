@@ -14,6 +14,11 @@ export const metadata: Metadata = {
     siteName: 'Diamon Finland',
     locale: 'fi_FI',
     type: 'website',
+    images: [{ url: 'https://diamon.fi/og-image.png', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['https://diamon.fi/og-image.png'],
   },
 }
 
