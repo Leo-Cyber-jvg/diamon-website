@@ -171,7 +171,7 @@ function NavDropdown({
 export default function Nav() {
   const pathname = usePathname()
   const isFi = isFinRoute(pathname)
-  const contactHref = isFi ? '/fi/ota-yhteytta' : '/contact'
+  const contactHref = isFi ? '/fi/ota-yhteytta' : '/en/contact'
   const contactLabel = isFi ? 'Ota yhteyttä' : 'Start a conversation'
 
   const [open, setOpen] = useState(false)

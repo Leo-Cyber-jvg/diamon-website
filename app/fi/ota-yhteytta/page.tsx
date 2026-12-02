@@ -142,6 +142,10 @@ export default function OtaYhteyttaPage() {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="2" stroke="#5656D6" strokeWidth="1.5" /><path d="M2 8l10 6 10-6" stroke="#5656D6" strokeWidth="1.5" strokeLinecap="round" /></svg>
               info@diamon.fi
             </a>
+            <a href="tel:+358442831900" className="flex items-center gap-2 text-sm" style={{ color: 'var(--color-text)', fontFamily: 'var(--font-body)', textDecoration: 'none' }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C7.6 21 3 16.4 3 6a2 2 0 0 1 2-2z" stroke="#5656D6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              +358 44 283 1900
+            </a>
           </div>
         </div>
       </section>
