@@ -2,32 +2,6 @@
 
 import { useState } from 'react'
 
-const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL
-
-// ── Cal.com iframe embed ──────────────────────────────────────────────────────
-function CalWidget({ bookingUrl }: { bookingUrl: string }) {
-  // Build the embed URL — append ?embed=true for clean iframe presentation
-  const embedUrl = bookingUrl.includes('?')
-    ? `${bookingUrl}&embed=true`
-    : `${bookingUrl}?embed=true`
-
-  return (
-    <iframe
-      src={embedUrl}
-      title="Book a meeting with Leo Sjöman — DIAMON Finland"
-      loading="lazy"
-      style={{
-        width: '100%',
-        height: '700px',
-        border: 'none',
-        display: 'block',
-      }}
-      allow="payment"
-    />
-  )
-}
-
-// ── Contact form ──────────────────────────────────────────────────────────────
 function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [form, setForm] = useState({ name: '', company: '', email: '', message: '' })
@@ -165,36 +139,32 @@ function ContactForm() {
   )
 }
 
-// ── Page ──────────────────────────────────────────────────────────────────────
 export default function ContactPage() {
   return (
     <>
       {/* ── Hero ── */}
       <section className="px-6 pt-40 pb-20" style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <p className="text-xs tracking-[0.3em] uppercase mb-10" style={{ color: 'var(--color-blue)', fontFamily: 'var(--font-body)' }}>
-          Ota yhteyttä
+          Contact
         </p>
         <h1
           className="text-4xl md:text-6xl font-light mb-8"
           style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)', lineHeight: 1.1, maxWidth: '700px' }}
         >
-          Aloitetaan keskustelusta.
+          Let's start with a conversation.
         </h1>
         <p
           className="text-lg font-light"
           style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-body)', lineHeight: 1.8, maxWidth: '520px' }}
         >
-          Haluaisitko kehittää omaa tai organisaatiosi viestintää ja vuorovaikutusta? Ota yhteyttä, niin kartoitetaan yhdessä tarpeitanne ja sitä, miten voimme auttaa.
+          Would you like to develop your own or your organisation's communication and interaction? Get in touch, and we'll map out your needs together and how we can help.
         </p>
       </section>
-
-      {/* ── Divider ── */}
 
       {/* ── Leo profile card ── */}
       <section className="px-6 py-16" style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8">
 
-          {/* Circle photo */}
           <div style={{
             width: '96px',
             height: '96px',
@@ -210,63 +180,41 @@ export default function ContactPage() {
             />
           </div>
 
-          {/* Name + title */}
           <div className="flex flex-col gap-1">
-            <span
-              className="text-xl font-light"
-              style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)', fontSize: '1.4rem' }}
-            >
+            <span className="text-xl font-light" style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)', fontSize: '1.4rem' }}>
               Leo Sjöman
             </span>
-            <span
-              className="text-sm"
-              style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-body)' }}
-            >
+            <span className="text-sm" style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-body)' }}>
               Founder, DIAMON Finland
             </span>
           </div>
 
-          {/* Divider (desktop) */}
           <div className="hidden sm:block" style={{ width: '1px', height: '56px', backgroundColor: 'var(--color-border)', margin: '0 8px' }} />
 
-          {/* Contact links */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            {/* LinkedIn */}
-            <a
-              href="https://www.linkedin.com/in/leo-sj%C3%B6man-33721558/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <a href="https://www.linkedin.com/in/leo-sj%C3%B6man-33721558/" target="_blank" rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70"
-              style={{ color: 'var(--color-text)', fontFamily: 'var(--font-body)', textDecoration: 'none' }}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              style={{ color: 'var(--color-text)', fontFamily: 'var(--font-body)', textDecoration: 'none' }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <rect x="2" y="2" width="20" height="20" rx="3" fill="#5656D6" />
                 <path d="M7 10v7M7 7v.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
                 <path d="M11 17v-3.5a2.5 2.5 0 0 1 5 0V17M11 10v7" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               LinkedIn
             </a>
-
-            {/* Email */}
-            <a
-              href="mailto:info@diamon.fi"
+            <a href="mailto:info@diamon.fi"
               className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70"
-              style={{ color: 'var(--color-text)', fontFamily: 'var(--font-body)', textDecoration: 'none' }}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              style={{ color: 'var(--color-text)', fontFamily: 'var(--font-body)', textDecoration: 'none' }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <rect x="2" y="5" width="20" height="14" rx="2" stroke="#5656D6" strokeWidth="1.5" />
                 <path d="M2 8l10 6 10-6" stroke="#5656D6" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
               info@diamon.fi
             </a>
-
-            {/* Phone */}
-            <a
-              href="tel:+358442831900"
+            <a href="tel:+358442831900"
               className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70"
-              style={{ color: 'var(--color-text)', fontFamily: 'var(--font-body)', textDecoration: 'none' }}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              style={{ color: 'var(--color-text)', fontFamily: 'var(--font-body)', textDecoration: 'none' }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C7.6 21 3 16.4 3 6a2 2 0 0 1 2-2z" stroke="#5656D6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
               +358 44 283 1900
@@ -274,51 +222,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      {/* ── Divider ── */}
-
-      {/* ── Calendar booking ── */}
-      <section className="px-6 py-16" style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <p className="text-xs tracking-[0.3em] uppercase mb-3" style={{ color: 'var(--color-subtle)', fontFamily: 'var(--font-body)' }}>
-          Book a meeting
-        </p>
-        <h2
-          className="text-2xl md:text-3xl font-light mb-10"
-          style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)', lineHeight: 1.15 }}
-        >
-          Schedule a conversation directly.
-        </h2>
-
-        {BOOKING_URL ? (
-          <CalWidget bookingUrl={BOOKING_URL} />
-        ) : (
-          /* Placeholder when no URL is set */
-          <div
-            style={{
-              border: '1px solid var(--color-border)',
-              backgroundColor: 'var(--color-background)',
-              padding: '56px 48px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '16px',
-              maxWidth: '560px',
-            }}
-          >
-            <p className="text-2xl font-light" style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}>
-              Calendar coming soon.
-            </p>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-body)' }}>
-              Online booking will be available shortly. In the meantime,
-              send a message below or reach out directly.
-            </p>
-            <a href="mailto:info@diamon.fi" className="link-blue text-sm self-start" style={{ fontFamily: 'var(--font-body)' }}>
-              info@diamon.fi
-            </a>
-          </div>
-        )}
-      </section>
-
-      {/* ── Divider ── */}
 
       {/* ── Contact form ── */}
       <section className="px-6 py-20" style={{ maxWidth: '1200px', margin: '0 auto' }}>
