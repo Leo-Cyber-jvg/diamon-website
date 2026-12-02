@@ -93,7 +93,7 @@ export default function SeriesSignupForm({
       const res = await fetch('https://formspree.io/f/xkjrdvry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ valmennuspaiva: day, ...form }),
+        body: JSON.stringify({ valmennuspaiva: day, ...form, _cc: 'info@diamon.fi' }),
       })
       if (res.ok) { setStatus('sent'); setForm(empty) } else setStatus('error')
     } catch {
