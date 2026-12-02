@@ -66,7 +66,7 @@ export default function SeriesSignupForm({
   const t = copy[lang]
   const [day, setDay] = useState('')
   const [form, setForm] = useState(empty)
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'local'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [dayError, setDayError] = useState(false)
 
   // Kortin painike ohjaa osoitteeseen #ilmoittaudu-01 / #ilmoittaudu-02 → valitaan oikea päivä.
@@ -88,13 +88,12 @@ export default function SeriesSignupForm({
     e.preventDefault()
     if (!day) { setDayError(true); return }
     // Netlify Forms toimii vain Netlifyssä. Paikallinen palvelin vastaisi 200 OK tallentamatta mitään.
-    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)) { setStatus('local'); return }
     setStatus('sending')
     try {
-      const res = await fetch(postPath, {
+      const res = await fetch('https://formspree.io/f/xkjrdvry', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ 'form-name': formName, valmennuspaiva: day, ...form }).toString(),
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ valmennuspaiva: day, ...form }),
       })
       if (res.ok) { setStatus('sent'); setForm(empty) } else setStatus('error')
     } catch {
@@ -147,16 +146,9 @@ export default function SeriesSignupForm({
     <form
       name={formName}
       method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
       onSubmit={onSubmit}
       className="flex flex-col gap-6"
     >
-      <input type="hidden" name="form-name" value={formName} />
-      <p hidden>
-        <label>Älä täytä: <input name="bot-field" /></label>
-      </p>
-
       <fieldset className="flex flex-col gap-3" aria-describedby={dayError ? `${formName}-day-error` : undefined}>
         <legend className={`${label} mb-3`} style={labelStyle}>{t.legend} *</legend>
         {days.map((d) => {
@@ -213,9 +205,6 @@ export default function SeriesSignupForm({
         />
       </div>
 
-      {status === 'local' && (
-        <p className="text-sm" style={{ color: '#B42318', ...body }} role="alert">{t.local}</p>
-      )}
       {status === 'error' && (
         <p className="text-sm" style={{ color: '#B42318', ...body }} role="alert">{t.error}</p>
       )}

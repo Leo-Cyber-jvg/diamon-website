@@ -29,10 +29,10 @@ function ContactForm() {
     e.preventDefault()
     setStatus('sending')
     try {
-      const res = await fetch('/fi/ota-yhteytta/', {
+      const res = await fetch('https://formspree.io/f/xkjrdvry', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ 'form-name': 'contact-fi', ...form }).toString(),
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(form),
       })
       if (res.ok) { setStatus('sent'); setForm({ name: '', company: '', email: '', message: '' }) }
       else setStatus('error')
@@ -59,8 +59,7 @@ function ContactForm() {
             <p style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-body)', fontSize: '0.875rem', lineHeight: 1.8 }}>Olemme yhteydessä pian.</p>
           </div>
         ) : (
-          <form name="contact-fi" method="POST" data-netlify="true" onSubmit={handleSubmit} className="flex flex-col gap-5">
-            <input type="hidden" name="form-name" value="contact-fi" />
+          <form name="contact-fi" method="POST" onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div className="grid sm:grid-cols-2 gap-5">
               <div className="flex flex-col gap-2">
                 <label htmlFor="fi-name" className="text-xs tracking-widest uppercase" style={{ color: 'var(--color-subtle)', fontFamily: 'var(--font-body)' }}>Nimi</label>
