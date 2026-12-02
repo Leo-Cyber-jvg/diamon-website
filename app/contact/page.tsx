@@ -181,13 +181,13 @@ export default function ContactPage() {
           className="text-4xl md:text-6xl font-light mb-8"
           style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)', lineHeight: 1.1, maxWidth: '700px' }}
         >
-          Let's start with a conversation.
+          Keskustellaan lisää?
         </h1>
         <p
           className="text-lg font-light"
           style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-body)', lineHeight: 1.8, maxWidth: '520px' }}
         >
-          Would you like to develop your own or your organisation's communication and interaction? Get in touch, and we'll map out your needs together and how we can help.
+          Keskustellaan hetki siitä, miten Diamonin valmennukset voivat vahvistaa teidän vuorovaikutus- ja viestintäosaamista kohti tuloksellisempaa ja arvoa luovaa viestintää.
         </p>
       </section>
 
