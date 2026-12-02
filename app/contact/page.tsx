@@ -40,10 +40,10 @@ function ContactForm() {
     e.preventDefault()
     setStatus('sending')
     try {
-      const res = await fetch('/contact/', {
+      const res = await fetch('https://formspree.io/f/xkjrdvry', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ 'form-name': 'contact', ...form }).toString(),
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(form),
       })
       if (res.ok) {
         setStatus('sent')
@@ -88,13 +88,10 @@ function ContactForm() {
           <form
             name="contact"
             method="POST"
-            data-netlify="true"
             onSubmit={handleSubmit}
             className="flex flex-col gap-5"
             aria-label="Contact form"
           >
-            <input type="hidden" name="form-name" value="contact" />
-
             <div className="grid sm:grid-cols-2 gap-5">
               <div className="flex flex-col gap-2">
                 <label htmlFor="name" className="text-xs tracking-widest uppercase" style={{ color: 'var(--color-subtle)', fontFamily: 'var(--font-body)' }}>Name</label>
