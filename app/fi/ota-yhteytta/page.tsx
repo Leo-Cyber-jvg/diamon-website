@@ -32,7 +32,7 @@ function ContactForm() {
       const res = await fetch('https://formspree.io/f/xkjrdvry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ ...form, _cc: 'info@diamon.fi' }),
+        body: JSON.stringify(form),
       })
       if (res.ok) { setStatus('sent'); setForm({ name: '', company: '', email: '', message: '' }) }
       else setStatus('error')
