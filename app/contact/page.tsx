@@ -175,19 +175,19 @@ export default function ContactPage() {
       {/* ── Hero ── */}
       <section className="px-6 pt-40 pb-20" style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <p className="text-xs tracking-[0.3em] uppercase mb-10" style={{ color: 'var(--color-blue)', fontFamily: 'var(--font-body)' }}>
-          Contact
+          Ota yhteyttä
         </p>
         <h1
           className="text-4xl md:text-6xl font-light mb-8"
           style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)', lineHeight: 1.1, maxWidth: '700px' }}
         >
-          Keskustellaan lisää?
+          Aloitetaan keskustelusta.
         </h1>
         <p
           className="text-lg font-light"
           style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-body)', lineHeight: 1.8, maxWidth: '520px' }}
         >
-          Keskustellaan hetki siitä, miten Diamonin valmennukset voivat vahvistaa teidän vuorovaikutus- ja viestintäosaamista kohti tuloksellisempaa ja arvoa luovaa viestintää.
+          Haluaisitko kehittää omaa tai organisaatiosi viestintää ja vuorovaikutusta? Ota yhteyttä, niin kartoitetaan yhdessä tarpeitanne ja sitä, miten voimme auttaa.
         </p>
       </section>
 
