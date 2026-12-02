@@ -262,6 +262,18 @@ export default function ContactPage() {
               </svg>
               info@diamon.fi
             </a>
+
+            {/* Phone */}
+            <a
+              href="tel:+358442831900"
+              className="flex items-center gap-2 text-sm transition-opacity hover:opacity-70"
+              style={{ color: 'var(--color-text)', fontFamily: 'var(--font-body)', textDecoration: 'none' }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C7.6 21 3 16.4 3 6a2 2 0 0 1 2-2z" stroke="#5656D6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              +358 44 283 1900
+            </a>
           </div>
         </div>
       </section>
