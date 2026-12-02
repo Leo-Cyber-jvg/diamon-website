@@ -2,31 +2,6 @@
 
 import { useState } from 'react'
 
-const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL
-
-// ── Cal.com iframe embed ──────────────────────────────────────────────────────
-function CalWidget({ bookingUrl }: { bookingUrl: string }) {
-  // Build the embed URL — append ?embed=true for clean iframe presentation
-  const embedUrl = bookingUrl.includes('?')
-    ? `${bookingUrl}&embed=true`
-    : `${bookingUrl}?embed=true`
-
-  return (
-    <iframe
-      src={embedUrl}
-      title="Book a meeting with Leo Sjöman — DIAMON Finland"
-      loading="lazy"
-      style={{
-        width: '100%',
-        height: '700px',
-        border: 'none',
-        display: 'block',
-      }}
-      allow="payment"
-    />
-  )
-}
-
 // ── Contact form ──────────────────────────────────────────────────────────────
 function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -274,51 +249,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      {/* ── Divider ── */}
-
-      {/* ── Calendar booking ── */}
-      <section className="px-6 py-16" style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <p className="text-xs tracking-[0.3em] uppercase mb-3" style={{ color: 'var(--color-subtle)', fontFamily: 'var(--font-body)' }}>
-          Book a meeting
-        </p>
-        <h2
-          className="text-2xl md:text-3xl font-light mb-10"
-          style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)', lineHeight: 1.15 }}
-        >
-          Schedule a conversation directly.
-        </h2>
-
-        {BOOKING_URL ? (
-          <CalWidget bookingUrl={BOOKING_URL} />
-        ) : (
-          /* Placeholder when no URL is set */
-          <div
-            style={{
-              border: '1px solid var(--color-border)',
-              backgroundColor: 'var(--color-background)',
-              padding: '56px 48px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '16px',
-              maxWidth: '560px',
-            }}
-          >
-            <p className="text-2xl font-light" style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}>
-              Calendar coming soon.
-            </p>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-body)' }}>
-              Online booking will be available shortly. In the meantime,
-              send a message below or reach out directly.
-            </p>
-            <a href="mailto:info@diamon.fi" className="link-blue text-sm self-start" style={{ fontFamily: 'var(--font-body)' }}>
-              info@diamon.fi
-            </a>
-          </div>
-        )}
-      </section>
-
-      {/* ── Divider ── */}
 
       {/* ── Contact form ── */}
       <section className="px-6 py-20" style={{ maxWidth: '1200px', margin: '0 auto' }}>
