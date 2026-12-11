@@ -165,7 +165,7 @@ export default function TietoaPage() {
             <p>Johtajan haaste ei useinkaan ole osaamisen puute. Kiinnostavampi kysymys on, kuinka hyvin hän pystyy hyödyntämään omaa ajatteluaan, persoonaansa ja vuorovaikutuskykyään erilaisissa tilanteissa, myös silloin, kun paine kasvaa.</p>
             <p>Uskomme, että vaikuttava johtamisviestintä ei synny täydellisestä esiintymisestä, vaan kyvystä olla läsnä, ajatella selkeästi ja toimia omasta persoonasta käsin. Mitä vaativampi ja julkisempi johtajan rooli on, sitä tärkeämpää on, ettei ihminen katoa sen taakse.</p>
             <p>Teknologian muuttaessa tapaamme käsitellä tietoa, viestiä ja tehdä työtä korostuu näiden inhimillisten kyvykkyyksien merkitys entisestään.</p>
-            <p>DIAMONissa kehitämme johtajan kykyä ymmärtää omaa toimintaansa, rakentaa vaikuttavaa viestintää ja harjoittaa toimintakykyään erilaisissa viestintäympäristöissä ja vuorovaikutustilanteissa. Tavoitteena on, että johtajan osaaminen, ajattelu ja persoona välittyvät tavalla, joka auttaa myös muita ymmärtämään, sitoutumaan ja toimimaan.</p>
+            <p>DIAMONilla kehitämme johtajan kykyä ymmärtää omaa toimintaansa, rakentaa vaikuttavaa viestintää ja harjoittaa toimintakykyään erilaisissa viestintäympäristöissä ja vuorovaikutustilanteissa. Tavoitteena on, että johtajan osaaminen, ajattelu ja persoona välittyvät tavalla, joka auttaa myös muita ymmärtämään, sitoutumaan ja toimimaan.</p>
             <p>Teknologia kehittyy nopeasti. Meidänkin kannattaa.</p>
           </div>
         </div>
