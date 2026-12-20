@@ -309,7 +309,7 @@ export default function ForIndividualsPage() {
                 bullets: ['Personal communication identity', 'Executive presence and authenticity', 'Communicative self-awareness', 'Recognising and managing performance anxiety', 'Building trust and credibility'],
               },
               {
-                label: 'ICA II · TNT™', name: 'Composition', question: 'What do I build, and how?',
+                label: 'ICA II · SNL™', name: 'Composition', question: 'What do I build, and how?',
                 bullets: ['Communicative intent and objectives', 'Strategic storytelling', 'Message structure and dramaturgy', 'Audience awareness and building engagement'],
               },
               {

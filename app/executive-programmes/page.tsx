@@ -20,7 +20,7 @@ const programmes = [
     structure: [
       'ICA Baseline Assessment and communication profile',
       'ICA I, Identity and DCI™ development',
-      'ICA II, Composition and TNT™ architecture',
+      'ICA II, Composition and SNL™ architecture',
       'ICA III, Action and K3™ performance',
       'High-stakes performance integration',
       'Final ICA review and forward programme',
