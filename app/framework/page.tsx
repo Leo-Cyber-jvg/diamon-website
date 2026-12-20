@@ -20,7 +20,7 @@ export default function FrameworkPage() {
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block', filter: 'brightness(0.45) saturate(0.7)' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(86,86,214,0.5) 0%, rgba(17,16,16,0.3) 100%)', pointerEvents: 'none' }} />
-        <div className="px-6 pb-20 pt-40" style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+        <div className="px-6 pb-20 pt-40" style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', position: 'relative', zIndex: 1 }}>
           <p className="text-xs tracking-[0.3em] uppercase mb-10" style={{ color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-body)' }}>
             The DIAMON ICA Framework™
           </p>
@@ -61,7 +61,7 @@ export default function FrameworkPage() {
                 outcome: 'Presence',
               },
               {
-                label: 'ICA II', model: 'TNT™',
+                label: 'ICA II', model: 'SNL™',
                 name: 'Composition', question: 'What do I build, and how?',
                 bullets: ['Communicative intent and objectives', 'Strategic storytelling', 'Message structure and dramaturgy', 'Audience awareness and building engagement'],
                 pills: ['State', 'Narrative', 'Action structure'],
