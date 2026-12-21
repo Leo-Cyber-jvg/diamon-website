@@ -253,7 +253,7 @@ export default function OrganisaatioillePage() {
               </p>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-body)' }}>
                 Johtamistilaisuuksiin, henkilöstöpäiville, strategiasessioihin ja konferensseihin,
-                joiden teemana on viestintä, johtajuus tai inhimillinen toimintakyky.
+                joiden teemana on viestintä, johtajuus tai inhimillinen vaikuttavuus.
               </p>
             </div>
           </div>
