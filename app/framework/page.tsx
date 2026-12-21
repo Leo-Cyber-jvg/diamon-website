@@ -61,7 +61,7 @@ export default function FrameworkPage() {
                 outcome: 'Presence',
               },
               {
-                label: 'ICA II', model: 'SNL™',
+                label: 'ICA II', model: 'SNL™', modelNote: 'State Narrative Leverage',
                 name: 'Composition', question: 'What do I build, and how?',
                 bullets: ['Communicative intent and objectives', 'Strategic storytelling', 'Message structure and dramaturgy', 'Audience awareness and building engagement'],
                 pills: ['State', 'Narrative', 'Action structure'],
@@ -76,7 +76,7 @@ export default function FrameworkPage() {
                 act: 'Close', actText: 'Drive toward action, decision and impact.',
                 outcome: 'Impact',
               },
-            ].map(({ label, model, name, question, bullets, pills, act, actText, outcome }, i) => (
+            ].map(({ label, model, modelNote, name, question, bullets, pills, act, actText, outcome }, i) => (
               <div
                 key={name}
                 className=""
@@ -89,8 +89,8 @@ export default function FrameworkPage() {
               >
                 {/* Label */}
                 <div className="px-5 py-3 flex justify-between items-center" style={{ borderBottom: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)' }}>
-                  <span className="text-xs tracking-[0.15em] uppercase" style={{ color: 'var(--color-blue)', fontFamily: 'var(--font-body)' }}>{label}</span>
-                  <span className="text-xs" style={{ color: 'var(--color-subtle)', fontFamily: 'var(--font-body)' }}>{model}</span>
+                  <span className="text-xs tracking-[0.15em] uppercase whitespace-nowrap" style={{ color: 'var(--color-blue)', fontFamily: 'var(--font-body)' }}>{label}</span>
+                  <span className="text-xs text-right" style={{ color: 'var(--color-subtle)', fontFamily: 'var(--font-body)' }}>{model}{modelNote ? <span> · {modelNote}</span> : null}</span>
                 </div>
                 {/* Name + question */}
                 <div className="px-5 pt-5 pb-4" style={{ borderBottom: '1px solid var(--color-border)' }}>
