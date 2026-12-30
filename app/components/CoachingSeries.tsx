@@ -125,7 +125,7 @@ const content: Record<Lang, Content> = {
     facts: [
       ['Kesto', '1 lähipäivä'],
       ['Aika', '8:30–16:30'],
-      ['Paikka', 'VALO Hotel & Work, Helsinki'],
+      ['Paikka', 'VALO Hotel & Work, Helsinki', 'Tarvitsetko majoitusta? Tiedustele hyvää diiliä meidän kauttamme.'],
       ['Ryhmä', '10 johtajaa'],
       ['Hinta', '1 795 € / hlö', 'alv 0 %'],
     ],
