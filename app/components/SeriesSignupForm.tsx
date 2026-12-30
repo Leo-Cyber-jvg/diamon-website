@@ -12,6 +12,8 @@ type Lang = 'fi' | 'en'
 const copy = {
   fi: {
     legend: 'Valmennuspäivä',
+    stayQuestion: 'Tarvitsetko majoitusta VALO Hotel & Workista?',
+    stayOption: 'Tiedustele hyvää diiliä meidän kauttamme.',
     name: 'Nimi',
     email: 'Sähköposti',
     company: 'Organisaatio',
@@ -31,6 +33,8 @@ const copy = {
   },
   en: {
     legend: 'Coaching day',
+    stayQuestion: '',
+    stayOption: '',
     name: 'Name',
     email: 'Email',
     company: 'Organisation',
@@ -66,6 +70,7 @@ export default function SeriesSignupForm({
   const t = copy[lang]
   const [day, setDay] = useState('')
   const [form, setForm] = useState(empty)
+  const [stay, setStay] = useState(false)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [dayError, setDayError] = useState(false)
 
@@ -93,7 +98,7 @@ export default function SeriesSignupForm({
       const res = await fetch('https://formspree.io/f/xkjrdvry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ valmennuspaiva: day, ...form }),
+        body: JSON.stringify({ valmennuspaiva: day, ...form, ...(t.stayOption && { majoitus: stay ? 'Kyllä' : 'Ei' }) }),
       })
       if (res.ok) { setStatus('sent'); setForm(empty) } else setStatus('error')
     } catch {
@@ -204,6 +209,23 @@ export default function SeriesSignupForm({
           style={{ ...input, resize: 'vertical', minHeight: '96px' }}
         />
       </div>
+
+      {t.stayOption && (
+        <fieldset className="flex flex-col gap-3">
+          <legend className={`${label} mb-3`} style={labelStyle}>{t.stayQuestion}</legend>
+          <label className="flex items-start gap-4 cursor-pointer">
+            <input
+              type="checkbox"
+              name="majoitus"
+              checked={stay}
+              onChange={(e) => setStay(e.target.checked)}
+              className="mt-1 shrink-0"
+              style={{ accentColor: 'var(--color-blue)', width: 18, height: 18 }}
+            />
+            <span className="text-base" style={{ color: 'var(--color-text)', ...body }}>{t.stayOption}</span>
+          </label>
+        </fieldset>
+      )}
 
       {status === 'error' && (
         <p className="text-sm" style={{ color: '#B42318', ...body }} role="alert">{t.error}</p>
