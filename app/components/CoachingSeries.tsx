@@ -417,7 +417,7 @@ function Facts({ t, cols = 'grid-cols-2 sm:grid-cols-3' }: { t: Content; cols?: 
   return (
     <dl className={`grid ${cols} gap-4`}>
       {t.facts.map(([k, v, note]) => (
-        <div key={k}>
+        <div key={k} className={k === 'Paikka' && note ? 'col-span-full' : undefined}>
           <dt className="text-xs tracking-widest uppercase mb-1" style={{ color: 'var(--color-muted)', ...body }}>{k}</dt>
           <dd className="text-sm" style={{ color: 'var(--color-text)', ...body }}>
             {v}
